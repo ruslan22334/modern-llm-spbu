@@ -1,0 +1,30 @@
+{
+  "seed": 42,
+  "data": {
+    "dataset": "HuggingFaceFW/fineweb-edu",
+    "config": "sample-10BT",
+    "revision": "87f09149ef4734204d70ed1d046ddc9ca3f2b8f9",
+    "split": "train",
+    "tokenizer_docs": 4000,
+    "eval_fraction": 0.025,
+    "train_tokens": 100000000,
+    "eval_tokens": 2000000
+  },
+  "model": {
+    "vocab": 8192, "context": 256, "width": 512, "layers": 8, "heads": 8,
+    "ffn": 1408, "pre_norm": true, "norm": "rms", "qk_norm": false, "activation": "swiglu"
+  },
+  "training": {
+    "optimizer": "adamw", "lr": 0.001, "weight_decay": 0.1, "betas": [0.9, 0.95],
+    "warmup": 150, "min_lr_ratio": 0.1, "clip": 1.0,
+    "global_batch": 125, "micro_batch": 25, "log_every": 25, "save_every": 250
+  },
+  "experiments": {
+    "baseline": {},
+    "postnorm": {"pre_norm": false},
+    "layernorm": {"norm": "layer"},
+    "qknorm": {"qk_norm": true},
+    "relu2": {"activation": "relu2", "ffn": 2112},
+    "muon": {"optimizer": "muon"}
+  }
+}
