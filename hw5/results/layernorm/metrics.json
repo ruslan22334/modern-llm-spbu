@@ -1,0 +1,45 @@
+{
+  "name": "layernorm",
+  "parameters": 30032896,
+  "seed": 42,
+  "config": {
+    "vocab": 8192,
+    "context": 256,
+    "width": 512,
+    "layers": 8,
+    "heads": 8,
+    "ffn": 1408,
+    "pre_norm": true,
+    "norm": "layer",
+    "qk_norm": false,
+    "activation": "swiglu",
+    "optimizer": "adamw",
+    "lr": 0.001,
+    "weight_decay": 0.1,
+    "betas": [
+      0.9,
+      0.95
+    ],
+    "warmup": 150,
+    "min_lr_ratio": 0.1,
+    "clip": 1.0,
+    "global_batch": 125,
+    "micro_batch": 25,
+    "log_every": 25,
+    "save_every": 250
+  },
+  "gpu": "NVIDIA GeForce RTX 3070 Ti Laptop GPU",
+  "tokens": 100000000,
+  "seconds": 1116.370486899992,
+  "tokens_s": 89575.99755049625,
+  "peak_mib": 2117.87744140625,
+  "smoke": false,
+  "validation": {
+    "loss": 3.82949375,
+    "perplexity": 46.039224975899835
+  },
+  "test": {
+    "loss": 3.8331435,
+    "perplexity": 46.20756364742345
+  }
+}

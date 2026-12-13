@@ -1,0 +1,28 @@
+{
+  "source": {
+    "dataset": "HuggingFaceFW/fineweb-edu",
+    "config": "sample-10BT",
+    "revision": "87f09149ef4734204d70ed1d046ddc9ca3f2b8f9",
+    "split": "train",
+    "tokenizer_docs": 4000,
+    "eval_fraction": 0.025,
+    "train_tokens": 100000000,
+    "eval_tokens": 2000000
+  },
+  "documents": {
+    "train": 80099,
+    "validation": 1738,
+    "test": 1579
+  },
+  "tokens": {
+    "train": 100000001,
+    "validation": 2000001,
+    "test": 2000001
+  },
+  "sha256": {
+    "train": "24c991d6462e441cb07cfdd7eae82c6d4043931b6682e184e2ea42beb35340c1",
+    "validation": "0dd5e4c7468bd57cbbb88459d1b1d7dd3dd5b11e3cde9a397f09cde66b1fa3f9",
+    "test": "e9f036f04a8e6e669a92e4e08440ba8b12f67899cc8d0b67b2c3c3531ddb3521"
+  },
+  "tokenizer_sha256": "437c81b1d6094bbed1815661faf1beffb2b1a3242a4b3f5d74762680beb79493"
+}
