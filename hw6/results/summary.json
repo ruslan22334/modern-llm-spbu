@@ -1,0 +1,495 @@
+{
+  "best_k": 2,
+  "train": {
+    "overall": {
+      "generate": {
+        "seconds": 1567.9384907997446,
+        "tokens": 15072,
+        "tokens_s": 9.61262198003211,
+        "speedup": 0.9635394400768285,
+        "acceptance": null,
+        "accepted": 0,
+        "proposed": 0,
+        "target_calls": 15072,
+        "peak_mib": 5479.779296875,
+        "matches": 96,
+        "total": 96
+      },
+      "greedy": {
+        "seconds": 1510.7705755000934,
+        "tokens": 15072,
+        "tokens_s": 9.976365865486152,
+        "speedup": 1.0,
+        "acceptance": null,
+        "accepted": 0,
+        "proposed": 0,
+        "target_calls": 15072,
+        "peak_mib": 5479.1865234375,
+        "matches": 96,
+        "total": 96
+      },
+      "1": {
+        "seconds": 1819.337377900316,
+        "tokens": 15072,
+        "tokens_s": 8.284334826009284,
+        "speedup": 0.8303960517997288,
+        "acceptance": 0.8859616108392925,
+        "accepted": 7062,
+        "proposed": 7971,
+        "target_calls": 8067,
+        "peak_mib": 5572.94482421875,
+        "matches": 96,
+        "total": 96
+      },
+      "2": {
+        "seconds": 1750.1892520000692,
+        "tokens": 15072,
+        "tokens_s": 8.611640131360723,
+        "speedup": 0.8632041213678038,
+        "acceptance": 0.8397538790797218,
+        "accepted": 9417,
+        "proposed": 11214,
+        "target_calls": 5724,
+        "peak_mib": 5552.61669921875,
+        "matches": 96,
+        "total": 96
+      },
+      "4": {
+        "seconds": 1998.3285000998294,
+        "tokens": 15072,
+        "tokens_s": 7.542303479756735,
+        "speedup": 0.7560171290278954,
+        "acceptance": 0.7527054108216433,
+        "accepted": 11268,
+        "proposed": 14970,
+        "target_calls": 3867,
+        "peak_mib": 5540.3759765625,
+        "matches": 96,
+        "total": 96
+      },
+      "8": {
+        "seconds": 2404.617627300031,
+        "tokens": 15072,
+        "tokens_s": 6.267940411350658,
+        "speedup": 0.6282789239952579,
+        "acceptance": 0.6139418106631221,
+        "accepted": 12471,
+        "proposed": 20313,
+        "target_calls": 2691,
+        "peak_mib": 5538.39990234375,
+        "matches": 96,
+        "total": 96
+      }
+    },
+    "by_repeat": [
+      {
+        "generate": {
+          "seconds": 512.058519099839,
+          "tokens": 5024,
+          "tokens_s": 9.811378607335389,
+          "speedup": 0.9724715860120587,
+          "acceptance": null,
+          "accepted": 0,
+          "proposed": 0,
+          "target_calls": 5024,
+          "peak_mib": 5479.779296875,
+          "matches": 32,
+          "total": 32
+        },
+        "greedy": {
+          "seconds": 497.9623602000065,
+          "tokens": 5024,
+          "tokens_s": 10.089115968488283,
+          "speedup": 1.0,
+          "acceptance": null,
+          "accepted": 0,
+          "proposed": 0,
+          "target_calls": 5024,
+          "peak_mib": 5479.1865234375,
+          "matches": 32,
+          "total": 32
+        },
+        "1": {
+          "seconds": 607.812601499958,
+          "tokens": 5024,
+          "tokens_s": 8.265705560565525,
+          "speedup": 0.8192695560624058,
+          "acceptance": 0.8859616108392925,
+          "accepted": 2354,
+          "proposed": 2657,
+          "target_calls": 2689,
+          "peak_mib": 5572.94482421875,
+          "matches": 32,
+          "total": 32
+        },
+        "2": {
+          "seconds": 557.1937341000303,
+          "tokens": 5024,
+          "tokens_s": 9.016612521881063,
+          "speedup": 0.89369698495319,
+          "acceptance": 0.8397538790797218,
+          "accepted": 3139,
+          "proposed": 3738,
+          "target_calls": 1908,
+          "peak_mib": 5552.61669921875,
+          "matches": 32,
+          "total": 32
+        },
+        "4": {
+          "seconds": 610.3821395999403,
+          "tokens": 5024,
+          "tokens_s": 8.230909251854674,
+          "speedup": 0.8158206603593996,
+          "acceptance": 0.7527054108216433,
+          "accepted": 3756,
+          "proposed": 4990,
+          "target_calls": 1289,
+          "peak_mib": 5540.3759765625,
+          "matches": 32,
+          "total": 32
+        },
+        "8": {
+          "seconds": 743.5766163000371,
+          "tokens": 5024,
+          "tokens_s": 6.756533072541901,
+          "speedup": 0.6696853414753915,
+          "acceptance": 0.6139418106631221,
+          "accepted": 4157,
+          "proposed": 6771,
+          "target_calls": 897,
+          "peak_mib": 5538.39990234375,
+          "matches": 32,
+          "total": 32
+        }
+      },
+      {
+        "generate": {
+          "seconds": 497.5157349999063,
+          "tokens": 5024,
+          "tokens_s": 10.098173075874568,
+          "speedup": 1.0946794066724013,
+          "acceptance": null,
+          "accepted": 0,
+          "proposed": 0,
+          "target_calls": 5024,
+          "peak_mib": 5479.779296875,
+          "matches": 32,
+          "total": 32
+        },
+        "greedy": {
+          "seconds": 544.620229599881,
+          "tokens": 5024,
+          "tokens_s": 9.224776691991424,
+          "speedup": 1.0,
+          "acceptance": null,
+          "accepted": 0,
+          "proposed": 0,
+          "target_calls": 5024,
+          "peak_mib": 5479.1865234375,
+          "matches": 32,
+          "total": 32
+        },
+        "1": {
+          "seconds": 623.7393568001571,
+          "tokens": 5024,
+          "tokens_s": 8.054646456451943,
+          "speedup": 0.8731535434830265,
+          "acceptance": 0.8859616108392925,
+          "accepted": 2354,
+          "proposed": 2657,
+          "target_calls": 2689,
+          "peak_mib": 5572.94482421875,
+          "matches": 32,
+          "total": 32
+        },
+        "2": {
+          "seconds": 610.3837583002169,
+          "tokens": 5024,
+          "tokens_s": 8.230887423988351,
+          "speedup": 0.892258717886805,
+          "acceptance": 0.8397538790797218,
+          "accepted": 3139,
+          "proposed": 3738,
+          "target_calls": 1908,
+          "peak_mib": 5552.61669921875,
+          "matches": 32,
+          "total": 32
+        },
+        "4": {
+          "seconds": 751.4623158999602,
+          "tokens": 5024,
+          "tokens_s": 6.685631326679633,
+          "speedup": 0.7247472269419623,
+          "acceptance": 0.7527054108216433,
+          "accepted": 3756,
+          "proposed": 4990,
+          "target_calls": 1289,
+          "peak_mib": 5540.3759765625,
+          "matches": 32,
+          "total": 32
+        },
+        "8": {
+          "seconds": 880.6380436000763,
+          "tokens": 5024,
+          "tokens_s": 5.70495453439841,
+          "speedup": 0.6184382261904745,
+          "acceptance": 0.6139418106631221,
+          "accepted": 4157,
+          "proposed": 6771,
+          "target_calls": 897,
+          "peak_mib": 5538.39990234375,
+          "matches": 32,
+          "total": 32
+        }
+      },
+      {
+        "generate": {
+          "seconds": 558.3642366999993,
+          "tokens": 5024,
+          "tokens_s": 8.997710938101001,
+          "speedup": 0.838499235673212,
+          "acceptance": null,
+          "accepted": 0,
+          "proposed": 0,
+          "target_calls": 5024,
+          "peak_mib": 5479.779296875,
+          "matches": 32,
+          "total": 32
+        },
+        "greedy": {
+          "seconds": 468.1879857002059,
+          "tokens": 5024,
+          "tokens_s": 10.730732426818424,
+          "speedup": 1.0,
+          "acceptance": null,
+          "accepted": 0,
+          "proposed": 0,
+          "target_calls": 5024,
+          "peak_mib": 5479.1865234375,
+          "matches": 32,
+          "total": 32
+        },
+        "1": {
+          "seconds": 587.7854196002008,
+          "tokens": 5024,
+          "tokens_s": 8.547336889399567,
+          "speedup": 0.7965287502685204,
+          "acceptance": 0.8859616108392925,
+          "accepted": 2354,
+          "proposed": 2657,
+          "target_calls": 2689,
+          "peak_mib": 5572.94482421875,
+          "matches": 32,
+          "total": 32
+        },
+        "2": {
+          "seconds": 582.6117595998221,
+          "tokens": 5024,
+          "tokens_s": 8.623238232353616,
+          "speedup": 0.8036020179575326,
+          "acceptance": 0.8397538790797218,
+          "accepted": 3139,
+          "proposed": 3738,
+          "target_calls": 1908,
+          "peak_mib": 5552.61669921875,
+          "matches": 32,
+          "total": 32
+        },
+        "4": {
+          "seconds": 636.4840445999289,
+          "tokens": 5024,
+          "tokens_s": 7.893363616299143,
+          "speedup": 0.7355847953651252,
+          "acceptance": 0.7527054108216433,
+          "accepted": 3756,
+          "proposed": 4990,
+          "target_calls": 1289,
+          "peak_mib": 5540.3759765625,
+          "matches": 32,
+          "total": 32
+        },
+        "8": {
+          "seconds": 780.4029673999175,
+          "tokens": 5024,
+          "tokens_s": 6.437699765210466,
+          "speedup": 0.5999310679969301,
+          "acceptance": 0.6139418106631221,
+          "accepted": 4157,
+          "proposed": 6771,
+          "target_calls": 897,
+          "peak_mib": 5538.39990234375,
+          "matches": 32,
+          "total": 32
+        }
+      }
+    ]
+  },
+  "test": {
+    "overall": {
+      "generate": {
+        "seconds": 8926.915689699701,
+        "tokens": 102561,
+        "tokens_s": 11.48896254485071,
+        "speedup": 0.984751648068447,
+        "acceptance": null,
+        "accepted": 0,
+        "proposed": 0,
+        "target_calls": 102561,
+        "peak_mib": 5479.7802734375,
+        "matches": 600,
+        "total": 600
+      },
+      "greedy": {
+        "seconds": 8790.794937599858,
+        "tokens": 102561,
+        "tokens_s": 11.666862977468353,
+        "speedup": 1.0,
+        "acceptance": null,
+        "accepted": 0,
+        "proposed": 0,
+        "target_calls": 102561,
+        "peak_mib": 5479.18701171875,
+        "matches": 600,
+        "total": 600
+      },
+      "2": {
+        "seconds": 11412.462296099693,
+        "tokens": 102561,
+        "tokens_s": 8.986754772022433,
+        "speedup": 0.7702803049438496,
+        "acceptance": 0.8406344708151297,
+        "accepted": 64074,
+        "proposed": 76221,
+        "target_calls": 38814,
+        "peak_mib": 5552.6171875,
+        "matches": 600,
+        "total": 600
+      }
+    },
+    "by_repeat": [
+      {
+        "generate": {
+          "seconds": 2974.6223658002564,
+          "tokens": 34187,
+          "tokens_s": 11.492887431041266,
+          "speedup": 0.9834420179291564,
+          "acceptance": null,
+          "accepted": 0,
+          "proposed": 0,
+          "target_calls": 34187,
+          "peak_mib": 5479.7802734375,
+          "matches": 200,
+          "total": 200
+        },
+        "greedy": {
+          "seconds": 2925.3686219998053,
+          "tokens": 34187,
+          "tokens_s": 11.686390474999179,
+          "speedup": 1.0,
+          "acceptance": null,
+          "accepted": 0,
+          "proposed": 0,
+          "target_calls": 34187,
+          "peak_mib": 5479.18701171875,
+          "matches": 200,
+          "total": 200
+        },
+        "2": {
+          "seconds": 3800.848906199797,
+          "tokens": 34187,
+          "tokens_s": 8.994569593186274,
+          "speedup": 0.7696619082195184,
+          "acceptance": 0.8406344708151297,
+          "accepted": 21358,
+          "proposed": 25407,
+          "target_calls": 12938,
+          "peak_mib": 5552.6171875,
+          "matches": 200,
+          "total": 200
+        }
+      },
+      {
+        "generate": {
+          "seconds": 2980.338315399422,
+          "tokens": 34187,
+          "tokens_s": 11.470845381329902,
+          "speedup": 0.9858770020564857,
+          "acceptance": null,
+          "accepted": 0,
+          "proposed": 0,
+          "target_calls": 34187,
+          "peak_mib": 5479.7802734375,
+          "matches": 200,
+          "total": 200
+        },
+        "greedy": {
+          "seconds": 2938.247003500059,
+          "tokens": 34187,
+          "tokens_s": 11.635168847028934,
+          "speedup": 1.0,
+          "acceptance": null,
+          "accepted": 0,
+          "proposed": 0,
+          "target_calls": 34187,
+          "peak_mib": 5479.18701171875,
+          "matches": 200,
+          "total": 200
+        },
+        "2": {
+          "seconds": 3810.3937898998847,
+          "tokens": 34187,
+          "tokens_s": 8.97203855691205,
+          "speedup": 0.7711137392907779,
+          "acceptance": 0.8406344708151297,
+          "accepted": 21358,
+          "proposed": 25407,
+          "target_calls": 12938,
+          "peak_mib": 5552.6171875,
+          "matches": 200,
+          "total": 200
+        }
+      },
+      {
+        "generate": {
+          "seconds": 2971.955008500023,
+          "tokens": 34187,
+          "tokens_s": 11.503202404552733,
+          "speedup": 0.9849339252202786,
+          "acceptance": null,
+          "accepted": 0,
+          "proposed": 0,
+          "target_calls": 34187,
+          "peak_mib": 5479.7802734375,
+          "matches": 200,
+          "total": 200
+        },
+        "greedy": {
+          "seconds": 2927.1793120999937,
+          "tokens": 34187,
+          "tokens_s": 11.679161525459756,
+          "speedup": 1.0,
+          "acceptance": null,
+          "accepted": 0,
+          "proposed": 0,
+          "target_calls": 34187,
+          "peak_mib": 5479.18701171875,
+          "matches": 200,
+          "total": 200
+        },
+        "2": {
+          "seconds": 3801.2196000000113,
+          "tokens": 34187,
+          "tokens_s": 8.99369244544564,
+          "speedup": 0.7700631955333455,
+          "acceptance": 0.8406344708151297,
+          "accepted": 21358,
+          "proposed": 25407,
+          "target_calls": 12938,
+          "peak_mib": 5552.6171875,
+          "matches": 200,
+          "total": 200
+        }
+      }
+    ]
+  }
+}
