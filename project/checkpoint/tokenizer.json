@@ -1,0 +1,7507 @@
+{
+  "version": "1.0",
+  "truncation": null,
+  "padding": {
+    "strategy": "BatchLongest",
+    "direction": "Left",
+    "pad_to_multiple_of": null,
+    "pad_id": 17,
+    "pad_type_id": 0,
+    "pad_token": "<pad>"
+  },
+  "added_tokens": [
+    {
+      "id": 17,
+      "content": "<pad>",
+      "single_word": false,
+      "lstrip": false,
+      "rstrip": false,
+      "normalized": false,
+      "special": true
+    },
+    {
+      "id": 18,
+      "content": "<eos>",
+      "single_word": false,
+      "lstrip": false,
+      "rstrip": false,
+      "normalized": false,
+      "special": true
+    },
+    {
+      "id": 19,
+      "content": "<unk>",
+      "single_word": false,
+      "lstrip": false,
+      "rstrip": false,
+      "normalized": false,
+      "special": true
+    }
+  ],
+  "normalizer": {
+    "type": "Sequence",
+    "normalizers": [
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "(?<![0-9])(?=[0-9])"
+        },
+        "content": "~"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*0(?![0-9]))"
+        },
+        "content": "0!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*1(?![0-9]))"
+        },
+        "content": "1!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*2(?![0-9]))"
+        },
+        "content": "2!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*3(?![0-9]))"
+        },
+        "content": "3!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*4(?![0-9]))"
+        },
+        "content": "4!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*5(?![0-9]))"
+        },
+        "content": "5!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*6(?![0-9]))"
+        },
+        "content": "6!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*7(?![0-9]))"
+        },
+        "content": "7!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*8(?![0-9]))"
+        },
+        "content": "8!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*9(?![0-9]))"
+        },
+        "content": "9!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "[0-9](?![0-9~!])"
+        },
+        "content": ""
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "String": "!"
+        },
+        "content": "~"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*0(?![0-9]))"
+        },
+        "content": "0!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*1(?![0-9]))"
+        },
+        "content": "1!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*2(?![0-9]))"
+        },
+        "content": "2!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*3(?![0-9]))"
+        },
+        "content": "3!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*4(?![0-9]))"
+        },
+        "content": "4!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*5(?![0-9]))"
+        },
+        "content": "5!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*6(?![0-9]))"
+        },
+        "content": "6!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*7(?![0-9]))"
+        },
+        "content": "7!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*8(?![0-9]))"
+        },
+        "content": "8!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*9(?![0-9]))"
+        },
+        "content": "9!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "[0-9](?![0-9~!])"
+        },
+        "content": ""
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "String": "!"
+        },
+        "content": "~"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*0(?![0-9]))"
+        },
+        "content": "0!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*1(?![0-9]))"
+        },
+        "content": "1!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*2(?![0-9]))"
+        },
+        "content": "2!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*3(?![0-9]))"
+        },
+        "content": "3!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*4(?![0-9]))"
+        },
+        "content": "4!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*5(?![0-9]))"
+        },
+        "content": "5!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*6(?![0-9]))"
+        },
+        "content": "6!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*7(?![0-9]))"
+        },
+        "content": "7!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*8(?![0-9]))"
+        },
+        "content": "8!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*9(?![0-9]))"
+        },
+        "content": "9!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "[0-9](?![0-9~!])"
+        },
+        "content": ""
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "String": "!"
+        },
+        "content": "~"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*0(?![0-9]))"
+        },
+        "content": "0!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*1(?![0-9]))"
+        },
+        "content": "1!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*2(?![0-9]))"
+        },
+        "content": "2!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*3(?![0-9]))"
+        },
+        "content": "3!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*4(?![0-9]))"
+        },
+        "content": "4!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*5(?![0-9]))"
+        },
+        "content": "5!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*6(?![0-9]))"
+        },
+        "content": "6!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*7(?![0-9]))"
+        },
+        "content": "7!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*8(?![0-9]))"
+        },
+        "content": "8!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*9(?![0-9]))"
+        },
+        "content": "9!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "[0-9](?![0-9~!])"
+        },
+        "content": ""
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "String": "!"
+        },
+        "content": "~"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*0(?![0-9]))"
+        },
+        "content": "0!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*1(?![0-9]))"
+        },
+        "content": "1!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*2(?![0-9]))"
+        },
+        "content": "2!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*3(?![0-9]))"
+        },
+        "content": "3!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*4(?![0-9]))"
+        },
+        "content": "4!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*5(?![0-9]))"
+        },
+        "content": "5!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*6(?![0-9]))"
+        },
+        "content": "6!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*7(?![0-9]))"
+        },
+        "content": "7!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*8(?![0-9]))"
+        },
+        "content": "8!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*9(?![0-9]))"
+        },
+        "content": "9!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "[0-9](?![0-9~!])"
+        },
+        "content": ""
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "String": "!"
+        },
+        "content": "~"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*0(?![0-9]))"
+        },
+        "content": "0!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*1(?![0-9]))"
+        },
+        "content": "1!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*2(?![0-9]))"
+        },
+        "content": "2!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*3(?![0-9]))"
+        },
+        "content": "3!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*4(?![0-9]))"
+        },
+        "content": "4!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*5(?![0-9]))"
+        },
+        "content": "5!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*6(?![0-9]))"
+        },
+        "content": "6!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*7(?![0-9]))"
+        },
+        "content": "7!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*8(?![0-9]))"
+        },
+        "content": "8!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*9(?![0-9]))"
+        },
+        "content": "9!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "[0-9](?![0-9~!])"
+        },
+        "content": ""
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "String": "!"
+        },
+        "content": "~"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*0(?![0-9]))"
+        },
+        "content": "0!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*1(?![0-9]))"
+        },
+        "content": "1!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*2(?![0-9]))"
+        },
+        "content": "2!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*3(?![0-9]))"
+        },
+        "content": "3!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*4(?![0-9]))"
+        },
+        "content": "4!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*5(?![0-9]))"
+        },
+        "content": "5!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*6(?![0-9]))"
+        },
+        "content": "6!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*7(?![0-9]))"
+        },
+        "content": "7!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*8(?![0-9]))"
+        },
+        "content": "8!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*9(?![0-9]))"
+        },
+        "content": "9!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "[0-9](?![0-9~!])"
+        },
+        "content": ""
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "String": "!"
+        },
+        "content": "~"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*0(?![0-9]))"
+        },
+        "content": "0!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*1(?![0-9]))"
+        },
+        "content": "1!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*2(?![0-9]))"
+        },
+        "content": "2!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*3(?![0-9]))"
+        },
+        "content": "3!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*4(?![0-9]))"
+        },
+        "content": "4!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*5(?![0-9]))"
+        },
+        "content": "5!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*6(?![0-9]))"
+        },
+        "content": "6!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*7(?![0-9]))"
+        },
+        "content": "7!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*8(?![0-9]))"
+        },
+        "content": "8!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*9(?![0-9]))"
+        },
+        "content": "9!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "[0-9](?![0-9~!])"
+        },
+        "content": ""
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "String": "!"
+        },
+        "content": "~"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*0(?![0-9]))"
+        },
+        "content": "0!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*1(?![0-9]))"
+        },
+        "content": "1!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*2(?![0-9]))"
+        },
+        "content": "2!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*3(?![0-9]))"
+        },
+        "content": "3!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*4(?![0-9]))"
+        },
+        "content": "4!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*5(?![0-9]))"
+        },
+        "content": "5!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*6(?![0-9]))"
+        },
+        "content": "6!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*7(?![0-9]))"
+        },
+        "content": "7!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*8(?![0-9]))"
+        },
+        "content": "8!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*9(?![0-9]))"
+        },
+        "content": "9!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "[0-9](?![0-9~!])"
+        },
+        "content": ""
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "String": "!"
+        },
+        "content": "~"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*0(?![0-9]))"
+        },
+        "content": "0!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*1(?![0-9]))"
+        },
+        "content": "1!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*2(?![0-9]))"
+        },
+        "content": "2!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*3(?![0-9]))"
+        },
+        "content": "3!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*4(?![0-9]))"
+        },
+        "content": "4!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*5(?![0-9]))"
+        },
+        "content": "5!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*6(?![0-9]))"
+        },
+        "content": "6!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*7(?![0-9]))"
+        },
+        "content": "7!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*8(?![0-9]))"
+        },
+        "content": "8!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*9(?![0-9]))"
+        },
+        "content": "9!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "[0-9](?![0-9~!])"
+        },
+        "content": ""
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "String": "!"
+        },
+        "content": "~"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*0(?![0-9]))"
+        },
+        "content": "0!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*1(?![0-9]))"
+        },
+        "content": "1!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*2(?![0-9]))"
+        },
+        "content": "2!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*3(?![0-9]))"
+        },
+        "content": "3!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*4(?![0-9]))"
+        },
+        "content": "4!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*5(?![0-9]))"
+        },
+        "content": "5!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*6(?![0-9]))"
+        },
+        "content": "6!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*7(?![0-9]))"
+        },
+        "content": "7!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*8(?![0-9]))"
+        },
+        "content": "8!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*9(?![0-9]))"
+        },
+        "content": "9!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "[0-9](?![0-9~!])"
+        },
+        "content": ""
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "String": "!"
+        },
+        "content": "~"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*0(?![0-9]))"
+        },
+        "content": "0!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*1(?![0-9]))"
+        },
+        "content": "1!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*2(?![0-9]))"
+        },
+        "content": "2!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*3(?![0-9]))"
+        },
+        "content": "3!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*4(?![0-9]))"
+        },
+        "content": "4!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*5(?![0-9]))"
+        },
+        "content": "5!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*6(?![0-9]))"
+        },
+        "content": "6!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*7(?![0-9]))"
+        },
+        "content": "7!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*8(?![0-9]))"
+        },
+        "content": "8!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*9(?![0-9]))"
+        },
+        "content": "9!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "[0-9](?![0-9~!])"
+        },
+        "content": ""
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "String": "!"
+        },
+        "content": "~"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*0(?![0-9]))"
+        },
+        "content": "0!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*1(?![0-9]))"
+        },
+        "content": "1!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*2(?![0-9]))"
+        },
+        "content": "2!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*3(?![0-9]))"
+        },
+        "content": "3!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*4(?![0-9]))"
+        },
+        "content": "4!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*5(?![0-9]))"
+        },
+        "content": "5!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*6(?![0-9]))"
+        },
+        "content": "6!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*7(?![0-9]))"
+        },
+        "content": "7!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*8(?![0-9]))"
+        },
+        "content": "8!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*9(?![0-9]))"
+        },
+        "content": "9!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "[0-9](?![0-9~!])"
+        },
+        "content": ""
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "String": "!"
+        },
+        "content": "~"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*0(?![0-9]))"
+        },
+        "content": "0!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*1(?![0-9]))"
+        },
+        "content": "1!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*2(?![0-9]))"
+        },
+        "content": "2!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*3(?![0-9]))"
+        },
+        "content": "3!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*4(?![0-9]))"
+        },
+        "content": "4!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*5(?![0-9]))"
+        },
+        "content": "5!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*6(?![0-9]))"
+        },
+        "content": "6!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*7(?![0-9]))"
+        },
+        "content": "7!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*8(?![0-9]))"
+        },
+        "content": "8!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*9(?![0-9]))"
+        },
+        "content": "9!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "[0-9](?![0-9~!])"
+        },
+        "content": ""
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "String": "!"
+        },
+        "content": "~"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*0(?![0-9]))"
+        },
+        "content": "0!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*1(?![0-9]))"
+        },
+        "content": "1!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*2(?![0-9]))"
+        },
+        "content": "2!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*3(?![0-9]))"
+        },
+        "content": "3!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*4(?![0-9]))"
+        },
+        "content": "4!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*5(?![0-9]))"
+        },
+        "content": "5!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*6(?![0-9]))"
+        },
+        "content": "6!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*7(?![0-9]))"
+        },
+        "content": "7!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*8(?![0-9]))"
+        },
+        "content": "8!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*9(?![0-9]))"
+        },
+        "content": "9!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "[0-9](?![0-9~!])"
+        },
+        "content": ""
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "String": "!"
+        },
+        "content": "~"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*0(?![0-9]))"
+        },
+        "content": "0!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*1(?![0-9]))"
+        },
+        "content": "1!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*2(?![0-9]))"
+        },
+        "content": "2!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*3(?![0-9]))"
+        },
+        "content": "3!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*4(?![0-9]))"
+        },
+        "content": "4!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*5(?![0-9]))"
+        },
+        "content": "5!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*6(?![0-9]))"
+        },
+        "content": "6!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*7(?![0-9]))"
+        },
+        "content": "7!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*8(?![0-9]))"
+        },
+        "content": "8!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*9(?![0-9]))"
+        },
+        "content": "9!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "[0-9](?![0-9~!])"
+        },
+        "content": ""
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "String": "!"
+        },
+        "content": "~"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*0(?![0-9]))"
+        },
+        "content": "0!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*1(?![0-9]))"
+        },
+        "content": "1!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*2(?![0-9]))"
+        },
+        "content": "2!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*3(?![0-9]))"
+        },
+        "content": "3!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*4(?![0-9]))"
+        },
+        "content": "4!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*5(?![0-9]))"
+        },
+        "content": "5!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*6(?![0-9]))"
+        },
+        "content": "6!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*7(?![0-9]))"
+        },
+        "content": "7!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*8(?![0-9]))"
+        },
+        "content": "8!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*9(?![0-9]))"
+        },
+        "content": "9!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "[0-9](?![0-9~!])"
+        },
+        "content": ""
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "String": "!"
+        },
+        "content": "~"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*0(?![0-9]))"
+        },
+        "content": "0!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*1(?![0-9]))"
+        },
+        "content": "1!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*2(?![0-9]))"
+        },
+        "content": "2!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*3(?![0-9]))"
+        },
+        "content": "3!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*4(?![0-9]))"
+        },
+        "content": "4!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*5(?![0-9]))"
+        },
+        "content": "5!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*6(?![0-9]))"
+        },
+        "content": "6!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*7(?![0-9]))"
+        },
+        "content": "7!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*8(?![0-9]))"
+        },
+        "content": "8!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*9(?![0-9]))"
+        },
+        "content": "9!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "[0-9](?![0-9~!])"
+        },
+        "content": ""
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "String": "!"
+        },
+        "content": "~"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*0(?![0-9]))"
+        },
+        "content": "0!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*1(?![0-9]))"
+        },
+        "content": "1!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*2(?![0-9]))"
+        },
+        "content": "2!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*3(?![0-9]))"
+        },
+        "content": "3!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*4(?![0-9]))"
+        },
+        "content": "4!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*5(?![0-9]))"
+        },
+        "content": "5!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*6(?![0-9]))"
+        },
+        "content": "6!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*7(?![0-9]))"
+        },
+        "content": "7!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*8(?![0-9]))"
+        },
+        "content": "8!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*9(?![0-9]))"
+        },
+        "content": "9!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "[0-9](?![0-9~!])"
+        },
+        "content": ""
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "String": "!"
+        },
+        "content": "~"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*0(?![0-9]))"
+        },
+        "content": "0!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*1(?![0-9]))"
+        },
+        "content": "1!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*2(?![0-9]))"
+        },
+        "content": "2!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*3(?![0-9]))"
+        },
+        "content": "3!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*4(?![0-9]))"
+        },
+        "content": "4!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*5(?![0-9]))"
+        },
+        "content": "5!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*6(?![0-9]))"
+        },
+        "content": "6!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*7(?![0-9]))"
+        },
+        "content": "7!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*8(?![0-9]))"
+        },
+        "content": "8!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*9(?![0-9]))"
+        },
+        "content": "9!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "[0-9](?![0-9~!])"
+        },
+        "content": ""
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "String": "!"
+        },
+        "content": "~"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*0(?![0-9]))"
+        },
+        "content": "0!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*1(?![0-9]))"
+        },
+        "content": "1!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*2(?![0-9]))"
+        },
+        "content": "2!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*3(?![0-9]))"
+        },
+        "content": "3!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*4(?![0-9]))"
+        },
+        "content": "4!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*5(?![0-9]))"
+        },
+        "content": "5!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*6(?![0-9]))"
+        },
+        "content": "6!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*7(?![0-9]))"
+        },
+        "content": "7!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*8(?![0-9]))"
+        },
+        "content": "8!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*9(?![0-9]))"
+        },
+        "content": "9!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "[0-9](?![0-9~!])"
+        },
+        "content": ""
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "String": "!"
+        },
+        "content": "~"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*0(?![0-9]))"
+        },
+        "content": "0!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*1(?![0-9]))"
+        },
+        "content": "1!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*2(?![0-9]))"
+        },
+        "content": "2!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*3(?![0-9]))"
+        },
+        "content": "3!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*4(?![0-9]))"
+        },
+        "content": "4!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*5(?![0-9]))"
+        },
+        "content": "5!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*6(?![0-9]))"
+        },
+        "content": "6!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*7(?![0-9]))"
+        },
+        "content": "7!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*8(?![0-9]))"
+        },
+        "content": "8!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*9(?![0-9]))"
+        },
+        "content": "9!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "[0-9](?![0-9~!])"
+        },
+        "content": ""
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "String": "!"
+        },
+        "content": "~"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*0(?![0-9]))"
+        },
+        "content": "0!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*1(?![0-9]))"
+        },
+        "content": "1!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*2(?![0-9]))"
+        },
+        "content": "2!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*3(?![0-9]))"
+        },
+        "content": "3!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*4(?![0-9]))"
+        },
+        "content": "4!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*5(?![0-9]))"
+        },
+        "content": "5!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*6(?![0-9]))"
+        },
+        "content": "6!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*7(?![0-9]))"
+        },
+        "content": "7!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*8(?![0-9]))"
+        },
+        "content": "8!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*9(?![0-9]))"
+        },
+        "content": "9!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "[0-9](?![0-9~!])"
+        },
+        "content": ""
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "String": "!"
+        },
+        "content": "~"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*0(?![0-9]))"
+        },
+        "content": "0!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*1(?![0-9]))"
+        },
+        "content": "1!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*2(?![0-9]))"
+        },
+        "content": "2!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*3(?![0-9]))"
+        },
+        "content": "3!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*4(?![0-9]))"
+        },
+        "content": "4!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*5(?![0-9]))"
+        },
+        "content": "5!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*6(?![0-9]))"
+        },
+        "content": "6!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*7(?![0-9]))"
+        },
+        "content": "7!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*8(?![0-9]))"
+        },
+        "content": "8!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*9(?![0-9]))"
+        },
+        "content": "9!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "[0-9](?![0-9~!])"
+        },
+        "content": ""
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "String": "!"
+        },
+        "content": "~"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*0(?![0-9]))"
+        },
+        "content": "0!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*1(?![0-9]))"
+        },
+        "content": "1!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*2(?![0-9]))"
+        },
+        "content": "2!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*3(?![0-9]))"
+        },
+        "content": "3!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*4(?![0-9]))"
+        },
+        "content": "4!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*5(?![0-9]))"
+        },
+        "content": "5!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*6(?![0-9]))"
+        },
+        "content": "6!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*7(?![0-9]))"
+        },
+        "content": "7!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*8(?![0-9]))"
+        },
+        "content": "8!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*9(?![0-9]))"
+        },
+        "content": "9!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "[0-9](?![0-9~!])"
+        },
+        "content": ""
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "String": "!"
+        },
+        "content": "~"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*0(?![0-9]))"
+        },
+        "content": "0!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*1(?![0-9]))"
+        },
+        "content": "1!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*2(?![0-9]))"
+        },
+        "content": "2!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*3(?![0-9]))"
+        },
+        "content": "3!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*4(?![0-9]))"
+        },
+        "content": "4!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*5(?![0-9]))"
+        },
+        "content": "5!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*6(?![0-9]))"
+        },
+        "content": "6!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*7(?![0-9]))"
+        },
+        "content": "7!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*8(?![0-9]))"
+        },
+        "content": "8!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*9(?![0-9]))"
+        },
+        "content": "9!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "[0-9](?![0-9~!])"
+        },
+        "content": ""
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "String": "!"
+        },
+        "content": "~"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*0(?![0-9]))"
+        },
+        "content": "0!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*1(?![0-9]))"
+        },
+        "content": "1!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*2(?![0-9]))"
+        },
+        "content": "2!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*3(?![0-9]))"
+        },
+        "content": "3!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*4(?![0-9]))"
+        },
+        "content": "4!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*5(?![0-9]))"
+        },
+        "content": "5!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*6(?![0-9]))"
+        },
+        "content": "6!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*7(?![0-9]))"
+        },
+        "content": "7!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*8(?![0-9]))"
+        },
+        "content": "8!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*9(?![0-9]))"
+        },
+        "content": "9!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "[0-9](?![0-9~!])"
+        },
+        "content": ""
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "String": "!"
+        },
+        "content": "~"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*0(?![0-9]))"
+        },
+        "content": "0!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*1(?![0-9]))"
+        },
+        "content": "1!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*2(?![0-9]))"
+        },
+        "content": "2!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*3(?![0-9]))"
+        },
+        "content": "3!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*4(?![0-9]))"
+        },
+        "content": "4!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*5(?![0-9]))"
+        },
+        "content": "5!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*6(?![0-9]))"
+        },
+        "content": "6!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*7(?![0-9]))"
+        },
+        "content": "7!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*8(?![0-9]))"
+        },
+        "content": "8!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*9(?![0-9]))"
+        },
+        "content": "9!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "[0-9](?![0-9~!])"
+        },
+        "content": ""
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "String": "!"
+        },
+        "content": "~"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*0(?![0-9]))"
+        },
+        "content": "0!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*1(?![0-9]))"
+        },
+        "content": "1!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*2(?![0-9]))"
+        },
+        "content": "2!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*3(?![0-9]))"
+        },
+        "content": "3!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*4(?![0-9]))"
+        },
+        "content": "4!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*5(?![0-9]))"
+        },
+        "content": "5!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*6(?![0-9]))"
+        },
+        "content": "6!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*7(?![0-9]))"
+        },
+        "content": "7!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*8(?![0-9]))"
+        },
+        "content": "8!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*9(?![0-9]))"
+        },
+        "content": "9!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "[0-9](?![0-9~!])"
+        },
+        "content": ""
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "String": "!"
+        },
+        "content": "~"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*0(?![0-9]))"
+        },
+        "content": "0!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*1(?![0-9]))"
+        },
+        "content": "1!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*2(?![0-9]))"
+        },
+        "content": "2!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*3(?![0-9]))"
+        },
+        "content": "3!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*4(?![0-9]))"
+        },
+        "content": "4!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*5(?![0-9]))"
+        },
+        "content": "5!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*6(?![0-9]))"
+        },
+        "content": "6!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*7(?![0-9]))"
+        },
+        "content": "7!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*8(?![0-9]))"
+        },
+        "content": "8!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*9(?![0-9]))"
+        },
+        "content": "9!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "[0-9](?![0-9~!])"
+        },
+        "content": ""
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "String": "!"
+        },
+        "content": "~"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*0(?![0-9]))"
+        },
+        "content": "0!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*1(?![0-9]))"
+        },
+        "content": "1!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*2(?![0-9]))"
+        },
+        "content": "2!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*3(?![0-9]))"
+        },
+        "content": "3!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*4(?![0-9]))"
+        },
+        "content": "4!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*5(?![0-9]))"
+        },
+        "content": "5!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*6(?![0-9]))"
+        },
+        "content": "6!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*7(?![0-9]))"
+        },
+        "content": "7!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*8(?![0-9]))"
+        },
+        "content": "8!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*9(?![0-9]))"
+        },
+        "content": "9!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "[0-9](?![0-9~!])"
+        },
+        "content": ""
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "String": "!"
+        },
+        "content": "~"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*0(?![0-9]))"
+        },
+        "content": "0!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*1(?![0-9]))"
+        },
+        "content": "1!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*2(?![0-9]))"
+        },
+        "content": "2!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*3(?![0-9]))"
+        },
+        "content": "3!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*4(?![0-9]))"
+        },
+        "content": "4!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*5(?![0-9]))"
+        },
+        "content": "5!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*6(?![0-9]))"
+        },
+        "content": "6!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*7(?![0-9]))"
+        },
+        "content": "7!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*8(?![0-9]))"
+        },
+        "content": "8!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*9(?![0-9]))"
+        },
+        "content": "9!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "[0-9](?![0-9~!])"
+        },
+        "content": ""
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "String": "!"
+        },
+        "content": "~"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*0(?![0-9]))"
+        },
+        "content": "0!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*1(?![0-9]))"
+        },
+        "content": "1!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*2(?![0-9]))"
+        },
+        "content": "2!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*3(?![0-9]))"
+        },
+        "content": "3!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*4(?![0-9]))"
+        },
+        "content": "4!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*5(?![0-9]))"
+        },
+        "content": "5!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*6(?![0-9]))"
+        },
+        "content": "6!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*7(?![0-9]))"
+        },
+        "content": "7!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*8(?![0-9]))"
+        },
+        "content": "8!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*9(?![0-9]))"
+        },
+        "content": "9!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "[0-9](?![0-9~!])"
+        },
+        "content": ""
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "String": "!"
+        },
+        "content": "~"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*0(?![0-9]))"
+        },
+        "content": "0!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*1(?![0-9]))"
+        },
+        "content": "1!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*2(?![0-9]))"
+        },
+        "content": "2!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*3(?![0-9]))"
+        },
+        "content": "3!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*4(?![0-9]))"
+        },
+        "content": "4!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*5(?![0-9]))"
+        },
+        "content": "5!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*6(?![0-9]))"
+        },
+        "content": "6!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*7(?![0-9]))"
+        },
+        "content": "7!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*8(?![0-9]))"
+        },
+        "content": "8!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*9(?![0-9]))"
+        },
+        "content": "9!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "[0-9](?![0-9~!])"
+        },
+        "content": ""
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "String": "!"
+        },
+        "content": "~"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*0(?![0-9]))"
+        },
+        "content": "0!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*1(?![0-9]))"
+        },
+        "content": "1!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*2(?![0-9]))"
+        },
+        "content": "2!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*3(?![0-9]))"
+        },
+        "content": "3!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*4(?![0-9]))"
+        },
+        "content": "4!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*5(?![0-9]))"
+        },
+        "content": "5!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*6(?![0-9]))"
+        },
+        "content": "6!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*7(?![0-9]))"
+        },
+        "content": "7!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*8(?![0-9]))"
+        },
+        "content": "8!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*9(?![0-9]))"
+        },
+        "content": "9!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "[0-9](?![0-9~!])"
+        },
+        "content": ""
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "String": "!"
+        },
+        "content": "~"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*0(?![0-9]))"
+        },
+        "content": "0!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*1(?![0-9]))"
+        },
+        "content": "1!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*2(?![0-9]))"
+        },
+        "content": "2!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*3(?![0-9]))"
+        },
+        "content": "3!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*4(?![0-9]))"
+        },
+        "content": "4!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*5(?![0-9]))"
+        },
+        "content": "5!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*6(?![0-9]))"
+        },
+        "content": "6!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*7(?![0-9]))"
+        },
+        "content": "7!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*8(?![0-9]))"
+        },
+        "content": "8!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*9(?![0-9]))"
+        },
+        "content": "9!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "[0-9](?![0-9~!])"
+        },
+        "content": ""
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "String": "!"
+        },
+        "content": "~"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*0(?![0-9]))"
+        },
+        "content": "0!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*1(?![0-9]))"
+        },
+        "content": "1!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*2(?![0-9]))"
+        },
+        "content": "2!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*3(?![0-9]))"
+        },
+        "content": "3!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*4(?![0-9]))"
+        },
+        "content": "4!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*5(?![0-9]))"
+        },
+        "content": "5!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*6(?![0-9]))"
+        },
+        "content": "6!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*7(?![0-9]))"
+        },
+        "content": "7!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*8(?![0-9]))"
+        },
+        "content": "8!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*9(?![0-9]))"
+        },
+        "content": "9!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "[0-9](?![0-9~!])"
+        },
+        "content": ""
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "String": "!"
+        },
+        "content": "~"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*0(?![0-9]))"
+        },
+        "content": "0!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*1(?![0-9]))"
+        },
+        "content": "1!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*2(?![0-9]))"
+        },
+        "content": "2!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*3(?![0-9]))"
+        },
+        "content": "3!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*4(?![0-9]))"
+        },
+        "content": "4!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*5(?![0-9]))"
+        },
+        "content": "5!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*6(?![0-9]))"
+        },
+        "content": "6!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*7(?![0-9]))"
+        },
+        "content": "7!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*8(?![0-9]))"
+        },
+        "content": "8!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*9(?![0-9]))"
+        },
+        "content": "9!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "[0-9](?![0-9~!])"
+        },
+        "content": ""
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "String": "!"
+        },
+        "content": "~"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*0(?![0-9]))"
+        },
+        "content": "0!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*1(?![0-9]))"
+        },
+        "content": "1!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*2(?![0-9]))"
+        },
+        "content": "2!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*3(?![0-9]))"
+        },
+        "content": "3!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*4(?![0-9]))"
+        },
+        "content": "4!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*5(?![0-9]))"
+        },
+        "content": "5!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*6(?![0-9]))"
+        },
+        "content": "6!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*7(?![0-9]))"
+        },
+        "content": "7!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*8(?![0-9]))"
+        },
+        "content": "8!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*9(?![0-9]))"
+        },
+        "content": "9!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "[0-9](?![0-9~!])"
+        },
+        "content": ""
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "String": "!"
+        },
+        "content": "~"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*0(?![0-9]))"
+        },
+        "content": "0!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*1(?![0-9]))"
+        },
+        "content": "1!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*2(?![0-9]))"
+        },
+        "content": "2!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*3(?![0-9]))"
+        },
+        "content": "3!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*4(?![0-9]))"
+        },
+        "content": "4!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*5(?![0-9]))"
+        },
+        "content": "5!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*6(?![0-9]))"
+        },
+        "content": "6!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*7(?![0-9]))"
+        },
+        "content": "7!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*8(?![0-9]))"
+        },
+        "content": "8!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*9(?![0-9]))"
+        },
+        "content": "9!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "[0-9](?![0-9~!])"
+        },
+        "content": ""
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "String": "!"
+        },
+        "content": "~"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "String": "~"
+        },
+        "content": ""
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "(?<![0-9]{40})(?<=[0-9]{39})(?=[0-9])"
+        },
+        "content": ""
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "(?<![0-9]{39})(?<=[0-9]{38})(?=[0-9])"
+        },
+        "content": ""
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "(?<![0-9]{38})(?<=[0-9]{37})(?=[0-9])"
+        },
+        "content": ""
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "(?<![0-9]{37})(?<=[0-9]{36})(?=[0-9])"
+        },
+        "content": ""
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "(?<![0-9]{36})(?<=[0-9]{35})(?=[0-9])"
+        },
+        "content": ""
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "(?<![0-9]{35})(?<=[0-9]{34})(?=[0-9])"
+        },
+        "content": ""
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "(?<![0-9]{34})(?<=[0-9]{33})(?=[0-9])"
+        },
+        "content": ""
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "(?<![0-9]{33})(?<=[0-9]{32})(?=[0-9])"
+        },
+        "content": ""
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "(?<![0-9]{32})(?<=[0-9]{31})(?=[0-9])"
+        },
+        "content": ""
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "(?<![0-9]{31})(?<=[0-9]{30})(?=[0-9])"
+        },
+        "content": ""
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "(?<![0-9]{30})(?<=[0-9]{29})(?=[0-9])"
+        },
+        "content": ""
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "(?<![0-9]{29})(?<=[0-9]{28})(?=[0-9])"
+        },
+        "content": ""
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "(?<![0-9]{28})(?<=[0-9]{27})(?=[0-9])"
+        },
+        "content": ""
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "(?<![0-9]{27})(?<=[0-9]{26})(?=[0-9])"
+        },
+        "content": ""
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "(?<![0-9]{26})(?<=[0-9]{25})(?=[0-9])"
+        },
+        "content": ""
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "(?<![0-9]{25})(?<=[0-9]{24})(?=[0-9])"
+        },
+        "content": ""
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "(?<![0-9]{24})(?<=[0-9]{23})(?=[0-9])"
+        },
+        "content": ""
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "(?<![0-9]{23})(?<=[0-9]{22})(?=[0-9])"
+        },
+        "content": ""
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "(?<![0-9]{22})(?<=[0-9]{21})(?=[0-9])"
+        },
+        "content": ""
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "(?<![0-9]{21})(?<=[0-9]{20})(?=[0-9])"
+        },
+        "content": ""
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "(?<![0-9]{20})(?<=[0-9]{19})(?=[0-9])"
+        },
+        "content": ""
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "(?<![0-9]{19})(?<=[0-9]{18})(?=[0-9])"
+        },
+        "content": ""
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "(?<![0-9]{18})(?<=[0-9]{17})(?=[0-9])"
+        },
+        "content": ""
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "(?<![0-9]{17})(?<=[0-9]{16})(?=[0-9])"
+        },
+        "content": ""
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "(?<![0-9]{16})(?<=[0-9]{15})(?=[0-9])"
+        },
+        "content": ""
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "(?<![0-9]{15})(?<=[0-9]{14})(?=[0-9])"
+        },
+        "content": ""
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "(?<![0-9]{14})(?<=[0-9]{13})(?=[0-9])"
+        },
+        "content": ""
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "(?<![0-9]{13})(?<=[0-9]{12})(?=[0-9])"
+        },
+        "content": ""
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "(?<![0-9]{12})(?<=[0-9]{11})(?=[0-9])"
+        },
+        "content": ""
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "(?<![0-9]{11})(?<=[0-9]{10})(?=[0-9])"
+        },
+        "content": ""
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "(?<![0-9]{10})(?<=[0-9]{9})(?=[0-9])"
+        },
+        "content": ""
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "(?<![0-9]{9})(?<=[0-9]{8})(?=[0-9])"
+        },
+        "content": ""
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "(?<![0-9]{8})(?<=[0-9]{7})(?=[0-9])"
+        },
+        "content": ""
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "(?<![0-9]{7})(?<=[0-9]{6})(?=[0-9])"
+        },
+        "content": ""
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "(?<![0-9]{6})(?<=[0-9]{5})(?=[0-9])"
+        },
+        "content": ""
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "(?<![0-9]{5})(?<=[0-9]{4})(?=[0-9])"
+        },
+        "content": ""
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "(?<![0-9]{4})(?<=[0-9]{3})(?=[0-9])"
+        },
+        "content": ""
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "(?<![0-9]{3})(?<=[0-9]{2})(?=[0-9])"
+        },
+        "content": ""
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "(?<![0-9]{2})(?<=[0-9]{1})(?=[0-9])"
+        },
+        "content": ""
+      }
+    ]
+  },
+  "pre_tokenizer": {
+    "type": "Split",
+    "pattern": {
+      "Regex": "[-]?[0-9]|[^0-9]"
+    },
+    "behavior": "Isolated",
+    "invert": false
+  },
+  "post_processor": null,
+  "decoder": {
+    "type": "Sequence",
+    "decoders": [
+      {
+        "type": "Fuse"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "[-]"
+        },
+        "content": ""
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "(?<![0-9])(?=[0-9])"
+        },
+        "content": "~"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*0(?![0-9]))"
+        },
+        "content": "0!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*1(?![0-9]))"
+        },
+        "content": "1!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*2(?![0-9]))"
+        },
+        "content": "2!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*3(?![0-9]))"
+        },
+        "content": "3!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*4(?![0-9]))"
+        },
+        "content": "4!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*5(?![0-9]))"
+        },
+        "content": "5!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*6(?![0-9]))"
+        },
+        "content": "6!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*7(?![0-9]))"
+        },
+        "content": "7!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*8(?![0-9]))"
+        },
+        "content": "8!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*9(?![0-9]))"
+        },
+        "content": "9!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "[0-9](?![0-9~!])"
+        },
+        "content": ""
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "String": "!"
+        },
+        "content": "~"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*0(?![0-9]))"
+        },
+        "content": "0!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*1(?![0-9]))"
+        },
+        "content": "1!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*2(?![0-9]))"
+        },
+        "content": "2!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*3(?![0-9]))"
+        },
+        "content": "3!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*4(?![0-9]))"
+        },
+        "content": "4!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*5(?![0-9]))"
+        },
+        "content": "5!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*6(?![0-9]))"
+        },
+        "content": "6!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*7(?![0-9]))"
+        },
+        "content": "7!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*8(?![0-9]))"
+        },
+        "content": "8!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*9(?![0-9]))"
+        },
+        "content": "9!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "[0-9](?![0-9~!])"
+        },
+        "content": ""
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "String": "!"
+        },
+        "content": "~"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*0(?![0-9]))"
+        },
+        "content": "0!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*1(?![0-9]))"
+        },
+        "content": "1!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*2(?![0-9]))"
+        },
+        "content": "2!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*3(?![0-9]))"
+        },
+        "content": "3!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*4(?![0-9]))"
+        },
+        "content": "4!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*5(?![0-9]))"
+        },
+        "content": "5!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*6(?![0-9]))"
+        },
+        "content": "6!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*7(?![0-9]))"
+        },
+        "content": "7!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*8(?![0-9]))"
+        },
+        "content": "8!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*9(?![0-9]))"
+        },
+        "content": "9!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "[0-9](?![0-9~!])"
+        },
+        "content": ""
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "String": "!"
+        },
+        "content": "~"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*0(?![0-9]))"
+        },
+        "content": "0!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*1(?![0-9]))"
+        },
+        "content": "1!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*2(?![0-9]))"
+        },
+        "content": "2!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*3(?![0-9]))"
+        },
+        "content": "3!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*4(?![0-9]))"
+        },
+        "content": "4!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*5(?![0-9]))"
+        },
+        "content": "5!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*6(?![0-9]))"
+        },
+        "content": "6!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*7(?![0-9]))"
+        },
+        "content": "7!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*8(?![0-9]))"
+        },
+        "content": "8!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*9(?![0-9]))"
+        },
+        "content": "9!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "[0-9](?![0-9~!])"
+        },
+        "content": ""
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "String": "!"
+        },
+        "content": "~"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*0(?![0-9]))"
+        },
+        "content": "0!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*1(?![0-9]))"
+        },
+        "content": "1!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*2(?![0-9]))"
+        },
+        "content": "2!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*3(?![0-9]))"
+        },
+        "content": "3!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*4(?![0-9]))"
+        },
+        "content": "4!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*5(?![0-9]))"
+        },
+        "content": "5!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*6(?![0-9]))"
+        },
+        "content": "6!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*7(?![0-9]))"
+        },
+        "content": "7!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*8(?![0-9]))"
+        },
+        "content": "8!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*9(?![0-9]))"
+        },
+        "content": "9!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "[0-9](?![0-9~!])"
+        },
+        "content": ""
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "String": "!"
+        },
+        "content": "~"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*0(?![0-9]))"
+        },
+        "content": "0!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*1(?![0-9]))"
+        },
+        "content": "1!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*2(?![0-9]))"
+        },
+        "content": "2!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*3(?![0-9]))"
+        },
+        "content": "3!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*4(?![0-9]))"
+        },
+        "content": "4!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*5(?![0-9]))"
+        },
+        "content": "5!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*6(?![0-9]))"
+        },
+        "content": "6!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*7(?![0-9]))"
+        },
+        "content": "7!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*8(?![0-9]))"
+        },
+        "content": "8!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*9(?![0-9]))"
+        },
+        "content": "9!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "[0-9](?![0-9~!])"
+        },
+        "content": ""
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "String": "!"
+        },
+        "content": "~"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*0(?![0-9]))"
+        },
+        "content": "0!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*1(?![0-9]))"
+        },
+        "content": "1!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*2(?![0-9]))"
+        },
+        "content": "2!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*3(?![0-9]))"
+        },
+        "content": "3!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*4(?![0-9]))"
+        },
+        "content": "4!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*5(?![0-9]))"
+        },
+        "content": "5!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*6(?![0-9]))"
+        },
+        "content": "6!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*7(?![0-9]))"
+        },
+        "content": "7!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*8(?![0-9]))"
+        },
+        "content": "8!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*9(?![0-9]))"
+        },
+        "content": "9!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "[0-9](?![0-9~!])"
+        },
+        "content": ""
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "String": "!"
+        },
+        "content": "~"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*0(?![0-9]))"
+        },
+        "content": "0!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*1(?![0-9]))"
+        },
+        "content": "1!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*2(?![0-9]))"
+        },
+        "content": "2!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*3(?![0-9]))"
+        },
+        "content": "3!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*4(?![0-9]))"
+        },
+        "content": "4!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*5(?![0-9]))"
+        },
+        "content": "5!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*6(?![0-9]))"
+        },
+        "content": "6!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*7(?![0-9]))"
+        },
+        "content": "7!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*8(?![0-9]))"
+        },
+        "content": "8!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*9(?![0-9]))"
+        },
+        "content": "9!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "[0-9](?![0-9~!])"
+        },
+        "content": ""
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "String": "!"
+        },
+        "content": "~"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*0(?![0-9]))"
+        },
+        "content": "0!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*1(?![0-9]))"
+        },
+        "content": "1!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*2(?![0-9]))"
+        },
+        "content": "2!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*3(?![0-9]))"
+        },
+        "content": "3!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*4(?![0-9]))"
+        },
+        "content": "4!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*5(?![0-9]))"
+        },
+        "content": "5!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*6(?![0-9]))"
+        },
+        "content": "6!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*7(?![0-9]))"
+        },
+        "content": "7!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*8(?![0-9]))"
+        },
+        "content": "8!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*9(?![0-9]))"
+        },
+        "content": "9!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "[0-9](?![0-9~!])"
+        },
+        "content": ""
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "String": "!"
+        },
+        "content": "~"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*0(?![0-9]))"
+        },
+        "content": "0!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*1(?![0-9]))"
+        },
+        "content": "1!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*2(?![0-9]))"
+        },
+        "content": "2!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*3(?![0-9]))"
+        },
+        "content": "3!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*4(?![0-9]))"
+        },
+        "content": "4!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*5(?![0-9]))"
+        },
+        "content": "5!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*6(?![0-9]))"
+        },
+        "content": "6!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*7(?![0-9]))"
+        },
+        "content": "7!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*8(?![0-9]))"
+        },
+        "content": "8!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*9(?![0-9]))"
+        },
+        "content": "9!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "[0-9](?![0-9~!])"
+        },
+        "content": ""
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "String": "!"
+        },
+        "content": "~"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*0(?![0-9]))"
+        },
+        "content": "0!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*1(?![0-9]))"
+        },
+        "content": "1!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*2(?![0-9]))"
+        },
+        "content": "2!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*3(?![0-9]))"
+        },
+        "content": "3!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*4(?![0-9]))"
+        },
+        "content": "4!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*5(?![0-9]))"
+        },
+        "content": "5!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*6(?![0-9]))"
+        },
+        "content": "6!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*7(?![0-9]))"
+        },
+        "content": "7!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*8(?![0-9]))"
+        },
+        "content": "8!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*9(?![0-9]))"
+        },
+        "content": "9!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "[0-9](?![0-9~!])"
+        },
+        "content": ""
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "String": "!"
+        },
+        "content": "~"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*0(?![0-9]))"
+        },
+        "content": "0!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*1(?![0-9]))"
+        },
+        "content": "1!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*2(?![0-9]))"
+        },
+        "content": "2!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*3(?![0-9]))"
+        },
+        "content": "3!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*4(?![0-9]))"
+        },
+        "content": "4!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*5(?![0-9]))"
+        },
+        "content": "5!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*6(?![0-9]))"
+        },
+        "content": "6!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*7(?![0-9]))"
+        },
+        "content": "7!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*8(?![0-9]))"
+        },
+        "content": "8!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*9(?![0-9]))"
+        },
+        "content": "9!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "[0-9](?![0-9~!])"
+        },
+        "content": ""
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "String": "!"
+        },
+        "content": "~"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*0(?![0-9]))"
+        },
+        "content": "0!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*1(?![0-9]))"
+        },
+        "content": "1!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*2(?![0-9]))"
+        },
+        "content": "2!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*3(?![0-9]))"
+        },
+        "content": "3!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*4(?![0-9]))"
+        },
+        "content": "4!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*5(?![0-9]))"
+        },
+        "content": "5!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*6(?![0-9]))"
+        },
+        "content": "6!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*7(?![0-9]))"
+        },
+        "content": "7!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*8(?![0-9]))"
+        },
+        "content": "8!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*9(?![0-9]))"
+        },
+        "content": "9!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "[0-9](?![0-9~!])"
+        },
+        "content": ""
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "String": "!"
+        },
+        "content": "~"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*0(?![0-9]))"
+        },
+        "content": "0!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*1(?![0-9]))"
+        },
+        "content": "1!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*2(?![0-9]))"
+        },
+        "content": "2!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*3(?![0-9]))"
+        },
+        "content": "3!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*4(?![0-9]))"
+        },
+        "content": "4!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*5(?![0-9]))"
+        },
+        "content": "5!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*6(?![0-9]))"
+        },
+        "content": "6!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*7(?![0-9]))"
+        },
+        "content": "7!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*8(?![0-9]))"
+        },
+        "content": "8!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*9(?![0-9]))"
+        },
+        "content": "9!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "[0-9](?![0-9~!])"
+        },
+        "content": ""
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "String": "!"
+        },
+        "content": "~"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*0(?![0-9]))"
+        },
+        "content": "0!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*1(?![0-9]))"
+        },
+        "content": "1!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*2(?![0-9]))"
+        },
+        "content": "2!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*3(?![0-9]))"
+        },
+        "content": "3!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*4(?![0-9]))"
+        },
+        "content": "4!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*5(?![0-9]))"
+        },
+        "content": "5!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*6(?![0-9]))"
+        },
+        "content": "6!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*7(?![0-9]))"
+        },
+        "content": "7!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*8(?![0-9]))"
+        },
+        "content": "8!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*9(?![0-9]))"
+        },
+        "content": "9!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "[0-9](?![0-9~!])"
+        },
+        "content": ""
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "String": "!"
+        },
+        "content": "~"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*0(?![0-9]))"
+        },
+        "content": "0!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*1(?![0-9]))"
+        },
+        "content": "1!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*2(?![0-9]))"
+        },
+        "content": "2!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*3(?![0-9]))"
+        },
+        "content": "3!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*4(?![0-9]))"
+        },
+        "content": "4!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*5(?![0-9]))"
+        },
+        "content": "5!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*6(?![0-9]))"
+        },
+        "content": "6!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*7(?![0-9]))"
+        },
+        "content": "7!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*8(?![0-9]))"
+        },
+        "content": "8!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*9(?![0-9]))"
+        },
+        "content": "9!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "[0-9](?![0-9~!])"
+        },
+        "content": ""
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "String": "!"
+        },
+        "content": "~"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*0(?![0-9]))"
+        },
+        "content": "0!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*1(?![0-9]))"
+        },
+        "content": "1!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*2(?![0-9]))"
+        },
+        "content": "2!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*3(?![0-9]))"
+        },
+        "content": "3!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*4(?![0-9]))"
+        },
+        "content": "4!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*5(?![0-9]))"
+        },
+        "content": "5!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*6(?![0-9]))"
+        },
+        "content": "6!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*7(?![0-9]))"
+        },
+        "content": "7!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*8(?![0-9]))"
+        },
+        "content": "8!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*9(?![0-9]))"
+        },
+        "content": "9!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "[0-9](?![0-9~!])"
+        },
+        "content": ""
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "String": "!"
+        },
+        "content": "~"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*0(?![0-9]))"
+        },
+        "content": "0!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*1(?![0-9]))"
+        },
+        "content": "1!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*2(?![0-9]))"
+        },
+        "content": "2!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*3(?![0-9]))"
+        },
+        "content": "3!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*4(?![0-9]))"
+        },
+        "content": "4!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*5(?![0-9]))"
+        },
+        "content": "5!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*6(?![0-9]))"
+        },
+        "content": "6!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*7(?![0-9]))"
+        },
+        "content": "7!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*8(?![0-9]))"
+        },
+        "content": "8!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*9(?![0-9]))"
+        },
+        "content": "9!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "[0-9](?![0-9~!])"
+        },
+        "content": ""
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "String": "!"
+        },
+        "content": "~"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*0(?![0-9]))"
+        },
+        "content": "0!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*1(?![0-9]))"
+        },
+        "content": "1!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*2(?![0-9]))"
+        },
+        "content": "2!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*3(?![0-9]))"
+        },
+        "content": "3!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*4(?![0-9]))"
+        },
+        "content": "4!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*5(?![0-9]))"
+        },
+        "content": "5!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*6(?![0-9]))"
+        },
+        "content": "6!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*7(?![0-9]))"
+        },
+        "content": "7!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*8(?![0-9]))"
+        },
+        "content": "8!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*9(?![0-9]))"
+        },
+        "content": "9!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "[0-9](?![0-9~!])"
+        },
+        "content": ""
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "String": "!"
+        },
+        "content": "~"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*0(?![0-9]))"
+        },
+        "content": "0!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*1(?![0-9]))"
+        },
+        "content": "1!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*2(?![0-9]))"
+        },
+        "content": "2!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*3(?![0-9]))"
+        },
+        "content": "3!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*4(?![0-9]))"
+        },
+        "content": "4!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*5(?![0-9]))"
+        },
+        "content": "5!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*6(?![0-9]))"
+        },
+        "content": "6!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*7(?![0-9]))"
+        },
+        "content": "7!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*8(?![0-9]))"
+        },
+        "content": "8!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*9(?![0-9]))"
+        },
+        "content": "9!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "[0-9](?![0-9~!])"
+        },
+        "content": ""
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "String": "!"
+        },
+        "content": "~"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*0(?![0-9]))"
+        },
+        "content": "0!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*1(?![0-9]))"
+        },
+        "content": "1!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*2(?![0-9]))"
+        },
+        "content": "2!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*3(?![0-9]))"
+        },
+        "content": "3!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*4(?![0-9]))"
+        },
+        "content": "4!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*5(?![0-9]))"
+        },
+        "content": "5!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*6(?![0-9]))"
+        },
+        "content": "6!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*7(?![0-9]))"
+        },
+        "content": "7!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*8(?![0-9]))"
+        },
+        "content": "8!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*9(?![0-9]))"
+        },
+        "content": "9!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "[0-9](?![0-9~!])"
+        },
+        "content": ""
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "String": "!"
+        },
+        "content": "~"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*0(?![0-9]))"
+        },
+        "content": "0!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*1(?![0-9]))"
+        },
+        "content": "1!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*2(?![0-9]))"
+        },
+        "content": "2!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*3(?![0-9]))"
+        },
+        "content": "3!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*4(?![0-9]))"
+        },
+        "content": "4!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*5(?![0-9]))"
+        },
+        "content": "5!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*6(?![0-9]))"
+        },
+        "content": "6!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*7(?![0-9]))"
+        },
+        "content": "7!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*8(?![0-9]))"
+        },
+        "content": "8!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*9(?![0-9]))"
+        },
+        "content": "9!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "[0-9](?![0-9~!])"
+        },
+        "content": ""
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "String": "!"
+        },
+        "content": "~"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*0(?![0-9]))"
+        },
+        "content": "0!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*1(?![0-9]))"
+        },
+        "content": "1!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*2(?![0-9]))"
+        },
+        "content": "2!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*3(?![0-9]))"
+        },
+        "content": "3!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*4(?![0-9]))"
+        },
+        "content": "4!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*5(?![0-9]))"
+        },
+        "content": "5!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*6(?![0-9]))"
+        },
+        "content": "6!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*7(?![0-9]))"
+        },
+        "content": "7!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*8(?![0-9]))"
+        },
+        "content": "8!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*9(?![0-9]))"
+        },
+        "content": "9!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "[0-9](?![0-9~!])"
+        },
+        "content": ""
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "String": "!"
+        },
+        "content": "~"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*0(?![0-9]))"
+        },
+        "content": "0!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*1(?![0-9]))"
+        },
+        "content": "1!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*2(?![0-9]))"
+        },
+        "content": "2!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*3(?![0-9]))"
+        },
+        "content": "3!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*4(?![0-9]))"
+        },
+        "content": "4!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*5(?![0-9]))"
+        },
+        "content": "5!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*6(?![0-9]))"
+        },
+        "content": "6!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*7(?![0-9]))"
+        },
+        "content": "7!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*8(?![0-9]))"
+        },
+        "content": "8!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*9(?![0-9]))"
+        },
+        "content": "9!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "[0-9](?![0-9~!])"
+        },
+        "content": ""
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "String": "!"
+        },
+        "content": "~"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*0(?![0-9]))"
+        },
+        "content": "0!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*1(?![0-9]))"
+        },
+        "content": "1!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*2(?![0-9]))"
+        },
+        "content": "2!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*3(?![0-9]))"
+        },
+        "content": "3!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*4(?![0-9]))"
+        },
+        "content": "4!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*5(?![0-9]))"
+        },
+        "content": "5!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*6(?![0-9]))"
+        },
+        "content": "6!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*7(?![0-9]))"
+        },
+        "content": "7!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*8(?![0-9]))"
+        },
+        "content": "8!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*9(?![0-9]))"
+        },
+        "content": "9!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "[0-9](?![0-9~!])"
+        },
+        "content": ""
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "String": "!"
+        },
+        "content": "~"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*0(?![0-9]))"
+        },
+        "content": "0!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*1(?![0-9]))"
+        },
+        "content": "1!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*2(?![0-9]))"
+        },
+        "content": "2!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*3(?![0-9]))"
+        },
+        "content": "3!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*4(?![0-9]))"
+        },
+        "content": "4!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*5(?![0-9]))"
+        },
+        "content": "5!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*6(?![0-9]))"
+        },
+        "content": "6!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*7(?![0-9]))"
+        },
+        "content": "7!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*8(?![0-9]))"
+        },
+        "content": "8!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*9(?![0-9]))"
+        },
+        "content": "9!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "[0-9](?![0-9~!])"
+        },
+        "content": ""
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "String": "!"
+        },
+        "content": "~"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*0(?![0-9]))"
+        },
+        "content": "0!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*1(?![0-9]))"
+        },
+        "content": "1!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*2(?![0-9]))"
+        },
+        "content": "2!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*3(?![0-9]))"
+        },
+        "content": "3!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*4(?![0-9]))"
+        },
+        "content": "4!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*5(?![0-9]))"
+        },
+        "content": "5!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*6(?![0-9]))"
+        },
+        "content": "6!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*7(?![0-9]))"
+        },
+        "content": "7!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*8(?![0-9]))"
+        },
+        "content": "8!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*9(?![0-9]))"
+        },
+        "content": "9!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "[0-9](?![0-9~!])"
+        },
+        "content": ""
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "String": "!"
+        },
+        "content": "~"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*0(?![0-9]))"
+        },
+        "content": "0!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*1(?![0-9]))"
+        },
+        "content": "1!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*2(?![0-9]))"
+        },
+        "content": "2!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*3(?![0-9]))"
+        },
+        "content": "3!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*4(?![0-9]))"
+        },
+        "content": "4!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*5(?![0-9]))"
+        },
+        "content": "5!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*6(?![0-9]))"
+        },
+        "content": "6!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*7(?![0-9]))"
+        },
+        "content": "7!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*8(?![0-9]))"
+        },
+        "content": "8!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*9(?![0-9]))"
+        },
+        "content": "9!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "[0-9](?![0-9~!])"
+        },
+        "content": ""
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "String": "!"
+        },
+        "content": "~"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*0(?![0-9]))"
+        },
+        "content": "0!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*1(?![0-9]))"
+        },
+        "content": "1!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*2(?![0-9]))"
+        },
+        "content": "2!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*3(?![0-9]))"
+        },
+        "content": "3!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*4(?![0-9]))"
+        },
+        "content": "4!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*5(?![0-9]))"
+        },
+        "content": "5!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*6(?![0-9]))"
+        },
+        "content": "6!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*7(?![0-9]))"
+        },
+        "content": "7!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*8(?![0-9]))"
+        },
+        "content": "8!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*9(?![0-9]))"
+        },
+        "content": "9!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "[0-9](?![0-9~!])"
+        },
+        "content": ""
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "String": "!"
+        },
+        "content": "~"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*0(?![0-9]))"
+        },
+        "content": "0!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*1(?![0-9]))"
+        },
+        "content": "1!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*2(?![0-9]))"
+        },
+        "content": "2!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*3(?![0-9]))"
+        },
+        "content": "3!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*4(?![0-9]))"
+        },
+        "content": "4!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*5(?![0-9]))"
+        },
+        "content": "5!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*6(?![0-9]))"
+        },
+        "content": "6!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*7(?![0-9]))"
+        },
+        "content": "7!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*8(?![0-9]))"
+        },
+        "content": "8!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*9(?![0-9]))"
+        },
+        "content": "9!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "[0-9](?![0-9~!])"
+        },
+        "content": ""
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "String": "!"
+        },
+        "content": "~"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*0(?![0-9]))"
+        },
+        "content": "0!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*1(?![0-9]))"
+        },
+        "content": "1!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*2(?![0-9]))"
+        },
+        "content": "2!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*3(?![0-9]))"
+        },
+        "content": "3!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*4(?![0-9]))"
+        },
+        "content": "4!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*5(?![0-9]))"
+        },
+        "content": "5!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*6(?![0-9]))"
+        },
+        "content": "6!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*7(?![0-9]))"
+        },
+        "content": "7!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*8(?![0-9]))"
+        },
+        "content": "8!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*9(?![0-9]))"
+        },
+        "content": "9!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "[0-9](?![0-9~!])"
+        },
+        "content": ""
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "String": "!"
+        },
+        "content": "~"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*0(?![0-9]))"
+        },
+        "content": "0!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*1(?![0-9]))"
+        },
+        "content": "1!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*2(?![0-9]))"
+        },
+        "content": "2!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*3(?![0-9]))"
+        },
+        "content": "3!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*4(?![0-9]))"
+        },
+        "content": "4!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*5(?![0-9]))"
+        },
+        "content": "5!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*6(?![0-9]))"
+        },
+        "content": "6!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*7(?![0-9]))"
+        },
+        "content": "7!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*8(?![0-9]))"
+        },
+        "content": "8!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*9(?![0-9]))"
+        },
+        "content": "9!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "[0-9](?![0-9~!])"
+        },
+        "content": ""
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "String": "!"
+        },
+        "content": "~"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*0(?![0-9]))"
+        },
+        "content": "0!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*1(?![0-9]))"
+        },
+        "content": "1!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*2(?![0-9]))"
+        },
+        "content": "2!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*3(?![0-9]))"
+        },
+        "content": "3!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*4(?![0-9]))"
+        },
+        "content": "4!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*5(?![0-9]))"
+        },
+        "content": "5!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*6(?![0-9]))"
+        },
+        "content": "6!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*7(?![0-9]))"
+        },
+        "content": "7!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*8(?![0-9]))"
+        },
+        "content": "8!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*9(?![0-9]))"
+        },
+        "content": "9!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "[0-9](?![0-9~!])"
+        },
+        "content": ""
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "String": "!"
+        },
+        "content": "~"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*0(?![0-9]))"
+        },
+        "content": "0!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*1(?![0-9]))"
+        },
+        "content": "1!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*2(?![0-9]))"
+        },
+        "content": "2!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*3(?![0-9]))"
+        },
+        "content": "3!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*4(?![0-9]))"
+        },
+        "content": "4!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*5(?![0-9]))"
+        },
+        "content": "5!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*6(?![0-9]))"
+        },
+        "content": "6!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*7(?![0-9]))"
+        },
+        "content": "7!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*8(?![0-9]))"
+        },
+        "content": "8!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*9(?![0-9]))"
+        },
+        "content": "9!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "[0-9](?![0-9~!])"
+        },
+        "content": ""
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "String": "!"
+        },
+        "content": "~"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*0(?![0-9]))"
+        },
+        "content": "0!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*1(?![0-9]))"
+        },
+        "content": "1!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*2(?![0-9]))"
+        },
+        "content": "2!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*3(?![0-9]))"
+        },
+        "content": "3!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*4(?![0-9]))"
+        },
+        "content": "4!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*5(?![0-9]))"
+        },
+        "content": "5!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*6(?![0-9]))"
+        },
+        "content": "6!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*7(?![0-9]))"
+        },
+        "content": "7!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*8(?![0-9]))"
+        },
+        "content": "8!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*9(?![0-9]))"
+        },
+        "content": "9!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "[0-9](?![0-9~!])"
+        },
+        "content": ""
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "String": "!"
+        },
+        "content": "~"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*0(?![0-9]))"
+        },
+        "content": "0!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*1(?![0-9]))"
+        },
+        "content": "1!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*2(?![0-9]))"
+        },
+        "content": "2!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*3(?![0-9]))"
+        },
+        "content": "3!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*4(?![0-9]))"
+        },
+        "content": "4!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*5(?![0-9]))"
+        },
+        "content": "5!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*6(?![0-9]))"
+        },
+        "content": "6!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*7(?![0-9]))"
+        },
+        "content": "7!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*8(?![0-9]))"
+        },
+        "content": "8!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*9(?![0-9]))"
+        },
+        "content": "9!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "[0-9](?![0-9~!])"
+        },
+        "content": ""
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "String": "!"
+        },
+        "content": "~"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*0(?![0-9]))"
+        },
+        "content": "0!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*1(?![0-9]))"
+        },
+        "content": "1!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*2(?![0-9]))"
+        },
+        "content": "2!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*3(?![0-9]))"
+        },
+        "content": "3!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*4(?![0-9]))"
+        },
+        "content": "4!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*5(?![0-9]))"
+        },
+        "content": "5!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*6(?![0-9]))"
+        },
+        "content": "6!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*7(?![0-9]))"
+        },
+        "content": "7!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*8(?![0-9]))"
+        },
+        "content": "8!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*9(?![0-9]))"
+        },
+        "content": "9!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "[0-9](?![0-9~!])"
+        },
+        "content": ""
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "String": "!"
+        },
+        "content": "~"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*0(?![0-9]))"
+        },
+        "content": "0!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*1(?![0-9]))"
+        },
+        "content": "1!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*2(?![0-9]))"
+        },
+        "content": "2!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*3(?![0-9]))"
+        },
+        "content": "3!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*4(?![0-9]))"
+        },
+        "content": "4!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*5(?![0-9]))"
+        },
+        "content": "5!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*6(?![0-9]))"
+        },
+        "content": "6!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*7(?![0-9]))"
+        },
+        "content": "7!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*8(?![0-9]))"
+        },
+        "content": "8!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*9(?![0-9]))"
+        },
+        "content": "9!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "[0-9](?![0-9~!])"
+        },
+        "content": ""
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "String": "!"
+        },
+        "content": "~"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*0(?![0-9]))"
+        },
+        "content": "0!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*1(?![0-9]))"
+        },
+        "content": "1!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*2(?![0-9]))"
+        },
+        "content": "2!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*3(?![0-9]))"
+        },
+        "content": "3!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*4(?![0-9]))"
+        },
+        "content": "4!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*5(?![0-9]))"
+        },
+        "content": "5!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*6(?![0-9]))"
+        },
+        "content": "6!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*7(?![0-9]))"
+        },
+        "content": "7!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*8(?![0-9]))"
+        },
+        "content": "8!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*9(?![0-9]))"
+        },
+        "content": "9!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "[0-9](?![0-9~!])"
+        },
+        "content": ""
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "String": "!"
+        },
+        "content": "~"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*0(?![0-9]))"
+        },
+        "content": "0!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*1(?![0-9]))"
+        },
+        "content": "1!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*2(?![0-9]))"
+        },
+        "content": "2!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*3(?![0-9]))"
+        },
+        "content": "3!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*4(?![0-9]))"
+        },
+        "content": "4!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*5(?![0-9]))"
+        },
+        "content": "5!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*6(?![0-9]))"
+        },
+        "content": "6!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*7(?![0-9]))"
+        },
+        "content": "7!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*8(?![0-9]))"
+        },
+        "content": "8!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "~(?=[0-9]*9(?![0-9]))"
+        },
+        "content": "9!"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "Regex": "[0-9](?![0-9~!])"
+        },
+        "content": ""
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "String": "!"
+        },
+        "content": "~"
+      },
+      {
+        "type": "Replace",
+        "pattern": {
+          "String": "~"
+        },
+        "content": ""
+      }
+    ]
+  },
+  "model": {
+    "type": "WordLevel",
+    "vocab": {
+      "0": 0,
+      "1": 1,
+      "2": 2,
+      "3": 3,
+      "4": 4,
+      "5": 5,
+      "6": 6,
+      "7": 7,
+      "8": 8,
+      "9": 9,
+      "+": 10,
+      "-": 11,
+      "*": 12,
+      "/": 13,
+      "(": 14,
+      ")": 15,
+      "=": 16,
+      "<pad>": 17,
+      "<eos>": 18,
+      "<unk>": 19,
+      "0": 20,
+      "1": 21,
+      "2": 22,
+      "3": 23,
+      "4": 24,
+      "5": 25,
+      "6": 26,
+      "7": 27,
+      "8": 28,
+      "9": 29,
+      "0": 30,
+      "1": 31,
+      "2": 32,
+      "3": 33,
+      "4": 34,
+      "5": 35,
+      "6": 36,
+      "7": 37,
+      "8": 38,
+      "9": 39,
+      "0": 40,
+      "1": 41,
+      "2": 42,
+      "3": 43,
+      "4": 44,
+      "5": 45,
+      "6": 46,
+      "7": 47,
+      "8": 48,
+      "9": 49,
+      "0": 50,
+      "1": 51,
+      "2": 52,
+      "3": 53,
+      "4": 54,
+      "5": 55,
+      "6": 56,
+      "7": 57,
+      "8": 58,
+      "9": 59,
+      "0": 60,
+      "1": 61,
+      "2": 62,
+      "3": 63,
+      "4": 64,
+      "5": 65,
+      "6": 66,
+      "7": 67,
+      "8": 68,
+      "9": 69,
+      "0": 70,
+      "1": 71,
+      "2": 72,
+      "3": 73,
+      "4": 74,
+      "5": 75,
+      "6": 76,
+      "7": 77,
+      "8": 78,
+      "9": 79,
+      "0": 80,
+      "1": 81,
+      "2": 82,
+      "3": 83,
+      "4": 84,
+      "5": 85,
+      "6": 86,
+      "7": 87,
+      "8": 88,
+      "9": 89,
+      "0": 90,
+      "1": 91,
+      "2": 92,
+      "3": 93,
+      "4": 94,
+      "5": 95,
+      "6": 96,
+      "7": 97,
+      "8": 98,
+      "9": 99,
+      "0": 100,
+      "1": 101,
+      "2": 102,
+      "3": 103,
+      "4": 104,
+      "5": 105,
+      "6": 106,
+      "7": 107,
+      "8": 108,
+      "9": 109,
+      "0": 110,
+      "1": 111,
+      "2": 112,
+      "3": 113,
+      "4": 114,
+      "5": 115,
+      "6": 116,
+      "7": 117,
+      "8": 118,
+      "9": 119,
+      "0": 120,
+      "1": 121,
+      "2": 122,
+      "3": 123,
+      "4": 124,
+      "5": 125,
+      "6": 126,
+      "7": 127,
+      "8": 128,
+      "9": 129,
+      "0": 130,
+      "1": 131,
+      "2": 132,
+      "3": 133,
+      "4": 134,
+      "5": 135,
+      "6": 136,
+      "7": 137,
+      "8": 138,
+      "9": 139,
+      "0": 140,
+      "1": 141,
+      "2": 142,
+      "3": 143,
+      "4": 144,
+      "5": 145,
+      "6": 146,
+      "7": 147,
+      "8": 148,
+      "9": 149,
+      "0": 150,
+      "1": 151,
+      "2": 152,
+      "3": 153,
+      "4": 154,
+      "5": 155,
+      "6": 156,
+      "7": 157,
+      "8": 158,
+      "9": 159,
+      "0": 160,
+      "1": 161,
+      "2": 162,
+      "3": 163,
+      "4": 164,
+      "5": 165,
+      "6": 166,
+      "7": 167,
+      "8": 168,
+      "9": 169,
+      "0": 170,
+      "1": 171,
+      "2": 172,
+      "3": 173,
+      "4": 174,
+      "5": 175,
+      "6": 176,
+      "7": 177,
+      "8": 178,
+      "9": 179,
+      "0": 180,
+      "1": 181,
+      "2": 182,
+      "3": 183,
+      "4": 184,
+      "5": 185,
+      "6": 186,
+      "7": 187,
+      "8": 188,
+      "9": 189,
+      "0": 190,
+      "1": 191,
+      "2": 192,
+      "3": 193,
+      "4": 194,
+      "5": 195,
+      "6": 196,
+      "7": 197,
+      "8": 198,
+      "9": 199,
+      "0": 200,
+      "1": 201,
+      "2": 202,
+      "3": 203,
+      "4": 204,
+      "5": 205,
+      "6": 206,
+      "7": 207,
+      "8": 208,
+      "9": 209,
+      "0": 210,
+      "1": 211,
+      "2": 212,
+      "3": 213,
+      "4": 214,
+      "5": 215,
+      "6": 216,
+      "7": 217,
+      "8": 218,
+      "9": 219,
+      "0": 220,
+      "1": 221,
+      "2": 222,
+      "3": 223,
+      "4": 224,
+      "5": 225,
+      "6": 226,
+      "7": 227,
+      "8": 228,
+      "9": 229,
+      "0": 230,
+      "1": 231,
+      "2": 232,
+      "3": 233,
+      "4": 234,
+      "5": 235,
+      "6": 236,
+      "7": 237,
+      "8": 238,
+      "9": 239,
+      "0": 240,
+      "1": 241,
+      "2": 242,
+      "3": 243,
+      "4": 244,
+      "5": 245,
+      "6": 246,
+      "7": 247,
+      "8": 248,
+      "9": 249,
+      "0": 250,
+      "1": 251,
+      "2": 252,
+      "3": 253,
+      "4": 254,
+      "5": 255,
+      "6": 256,
+      "7": 257,
+      "8": 258,
+      "9": 259,
+      "0": 260,
+      "1": 261,
+      "2": 262,
+      "3": 263,
+      "4": 264,
+      "5": 265,
+      "6": 266,
+      "7": 267,
+      "8": 268,
+      "9": 269,
+      "0": 270,
+      "1": 271,
+      "2": 272,
+      "3": 273,
+      "4": 274,
+      "5": 275,
+      "6": 276,
+      "7": 277,
+      "8": 278,
+      "9": 279,
+      "0": 280,
+      "1": 281,
+      "2": 282,
+      "3": 283,
+      "4": 284,
+      "5": 285,
+      "6": 286,
+      "7": 287,
+      "8": 288,
+      "9": 289,
+      "0": 290,
+      "1": 291,
+      "2": 292,
+      "3": 293,
+      "4": 294,
+      "5": 295,
+      "6": 296,
+      "7": 297,
+      "8": 298,
+      "9": 299,
+      "0": 300,
+      "1": 301,
+      "2": 302,
+      "3": 303,
+      "4": 304,
+      "5": 305,
+      "6": 306,
+      "7": 307,
+      "8": 308,
+      "9": 309,
+      "0": 310,
+      "1": 311,
+      "2": 312,
+      "3": 313,
+      "4": 314,
+      "5": 315,
+      "6": 316,
+      "7": 317,
+      "8": 318,
+      "9": 319,
+      "0": 320,
+      "1": 321,
+      "2": 322,
+      "3": 323,
+      "4": 324,
+      "5": 325,
+      "6": 326,
+      "7": 327,
+      "8": 328,
+      "9": 329,
+      "0": 330,
+      "1": 331,
+      "2": 332,
+      "3": 333,
+      "4": 334,
+      "5": 335,
+      "6": 336,
+      "7": 337,
+      "8": 338,
+      "9": 339,
+      "0": 340,
+      "1": 341,
+      "2": 342,
+      "3": 343,
+      "4": 344,
+      "5": 345,
+      "6": 346,
+      "7": 347,
+      "8": 348,
+      "9": 349,
+      "0": 350,
+      "1": 351,
+      "2": 352,
+      "3": 353,
+      "4": 354,
+      "5": 355,
+      "6": 356,
+      "7": 357,
+      "8": 358,
+      "9": 359,
+      "0": 360,
+      "1": 361,
+      "2": 362,
+      "3": 363,
+      "4": 364,
+      "5": 365,
+      "6": 366,
+      "7": 367,
+      "8": 368,
+      "9": 369,
+      "0": 370,
+      "1": 371,
+      "2": 372,
+      "3": 373,
+      "4": 374,
+      "5": 375,
+      "6": 376,
+      "7": 377,
+      "8": 378,
+      "9": 379,
+      "0": 380,
+      "1": 381,
+      "2": 382,
+      "3": 383,
+      "4": 384,
+      "5": 385,
+      "6": 386,
+      "7": 387,
+      "8": 388,
+      "9": 389,
+      "0": 390,
+      "1": 391,
+      "2": 392,
+      "3": 393,
+      "4": 394,
+      "5": 395,
+      "6": 396,
+      "7": 397,
+      "8": 398,
+      "9": 399,
+      "0": 400,
+      "1": 401,
+      "2": 402,
+      "3": 403,
+      "4": 404,
+      "5": 405,
+      "6": 406,
+      "7": 407,
+      "8": 408,
+      "9": 409
+    },
+    "unk_token": "<unk>"
+  }
+}

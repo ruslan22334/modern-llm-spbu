@@ -1,0 +1,28 @@
+{
+  "validation": {
+    "examples": 5000,
+    "per_group": 250,
+    "groups": 20,
+    "sha256": {
+      "validation": "60ec2eb5fce0b59cc43c944c01e2aaef7eabcd87c15f255fb6c03d4c4ad9bd5c"
+    },
+    "wrong_partition": 0,
+    "duplicates": 0
+  },
+  "train": {
+    "examples": 6400000,
+    "per_group": 320000,
+    "groups": 20,
+    "sha256": {
+      "train": "575f03b2860b39002e61e4477e368c211b525a2f18810eb28867a3cc4caf4f31",
+      "extra": "dab4c8de285089aaa155b10f0ed319c5209d8da867d9a00e21393b7e4f1c6171",
+      "extra_2": "e8dd7ee42a0b6cbfef19a7aa88e6d9bf236a9c457c4a43773665fe9cd8097168",
+      "extra_3": "e312be7d888c6b2c8df7b31ecb65ae296c8d13fc7663a21a375fbc50757d1bfd"
+    },
+    "wrong_partition": 0,
+    "duplicates": 0,
+    "tokens_without_repeats": 269073142,
+    "checked_intermediate_expressions": 7142405
+  },
+  "unique_expressions": 6405000
+}
