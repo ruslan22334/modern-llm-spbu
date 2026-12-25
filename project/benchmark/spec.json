@@ -1,0 +1,21 @@
+{
+  "benchmark_version": "1.0",
+  "splits": {"public": 500, "private_id": 500, "private_ood": 500},
+  "examples_per_operation": 100,
+  "operations": {
+    "add": {"symbols": ["+"], "max_chars": 32, "max_operands": 6},
+    "sub": {"symbols": ["-"], "max_chars": 32, "max_operands": 6},
+    "mul": {"symbols": ["*"], "max_chars": 24, "max_operands": 4},
+    "div": {"symbols": ["/"], "max_chars": 32, "max_operands": 4},
+    "mixed": {"symbols": ["+", "-", "*", "/"], "max_chars": 48, "max_operands": 6}
+  },
+  "max_parenthesis_depth": 3,
+  "ood_max_chars_multiplier": 2,
+  "max_abs_intermediate": "9999999999999999999999999999999999999999",
+  "input": "ASCII expression without spaces, followed by =; unsigned integer literals without leading zeros",
+  "division": "exact integer division at every node; nonzero divisor; no rounding",
+  "answer": "Extract the suffix after the last = in generated text before EOS; if no = exists use the whole text. The suffix must be 0 or -?[1-9][0-9]*, without spaces or explanation. EOS is required.",
+  "scoring_protocol": "after_last_equals_v1",
+  "generation": {"do_sample": false, "num_beams": 1, "max_new_tokens": 64},
+  "score": {"private_id_weight": 0.7, "private_ood_weight": 0.3}
+}
